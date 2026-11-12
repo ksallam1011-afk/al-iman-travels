@@ -1,18 +1,18 @@
 ---
-title: "دهب — 5 ليالٍ"
-destination: "دهب"
+title: دهب — 5 ليالٍ
+destination: دهب
 startDate: 2027-08-07
 endDate: 2027-08-12
 nights: 5
-priceEGP: 7400
-priceNote: "للفرد في غرفة مزدوجة"
+priceEGP: 7500
+priceNote: للفرد في غرفة مزدوجة
 includes: |
   طيران ذهاب وعودة
   كامب على البحر
   رحلة للبلو هول
   غطس للمبتدئين
 seatsLeft: 4
-badge: "بيانات تجريبية"
+badge: بيانات تجريبية
 draft: false
 ---
 
