@@ -164,6 +164,16 @@ alt: Too small: expected string to have >=5 characters
 2. `npm.cmd run build` محلياً للتأكد، ثم commit + push.
 3. لتفادي التكرار: `public/admin/config.yml` به `pattern` على أهم الحقول، لكن التحقق النهائي يظل في Zod — راجع `content.config.ts` قبل إضافة قيود جديدة.
 
+> **مهم:** Decap يقبل `pattern` بصيغة **مصفوفة** فقط:
+>
+> ```yaml
+> pattern:
+>   - ".{5,}"
+>   - "الوصف لازم 5 حروف على الأقل"
+> ```
+>
+> الصيغة النصية (`pattern: '.{5,}'`) أو `pattern_error_message` تعطّل اللوحة كلها برسالة `'pattern' must be array — Error loading the CMS configuration`.
+
 > نصيحة: بعد أي تعديل من العميل، تحقق من حالة آخر Deploy (`state=ready`) وليس فقط من وجود الـ Commit.
 
 ---
