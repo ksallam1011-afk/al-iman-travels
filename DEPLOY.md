@@ -147,6 +147,25 @@ Invoke-RestMethod "https://api.netlify.com/api/v1/deploy_keys" -Headers $h |
 
 > لا تحذف هذا المفتاح — بدونه يتوقف النشر التلقائي من لوحة التحكم. لو اتحذف بالخطأ، كرّر الخطوات أعلاه بنفس المفتاح.
 
+### 6.3) مشكلة: النشر يفشل بعد تعديل من لوحة التحكم — `InvalidContentEntryDataError`
+
+**الأعراض:** العميل يعدّل/يضيف من `/admin` والـ Commit يظهر على GitHub، لكن Netlify build يفشل بـ:
+
+```
+[InvalidContentEntryDataError] screenshots → <slug> data does not match collection schema.
+alt: Too small: expected string to have >=5 characters
+```
+
+**السبب:** حقول Zod في `src/content.config.ts` صارمة (`alt` ≥ 5 أحرف، `quote` ≥ 10…). أي إدخال من CMS لا يطابقها يوقف البناء كله، فيبقى الموقع على آخر نسخة ناجحة.
+
+**الحل:**
+
+1. افتح الملف المذكور في الخطأ تحت `src/content/<collection>/` وعدّل الحقل الناقص (أو احذف الإدخال التجريبي).
+2. `npm.cmd run build` محلياً للتأكد، ثم commit + push.
+3. لتفادي التكرار: `public/admin/config.yml` به `pattern` على أهم الحقول، لكن التحقق النهائي يظل في Zod — راجع `content.config.ts` قبل إضافة قيود جديدة.
+
+> نصيحة: بعد أي تعديل من العميل، تحقق من حالة آخر Deploy (`state=ready`) وليس فقط من وجود الـ Commit.
+
 ---
 
 ## 7) الدومين المخصص المجاني (FreeDNS)

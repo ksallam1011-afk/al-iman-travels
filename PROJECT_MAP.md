@@ -254,6 +254,8 @@
 - **Netlify:** `custom_domain = al-iman-travels.lozan.com` عبر API؛ «DNS verification was successful» ظهر في الواجهة ثم بدأ إصدار شهادة Let's Encrypt.
 - **درس API:** أثناء إصدار الشهادة يقفل Netlify تعديل `custom_domain` (422 «provisioning a certificate»)، لكن `domain_aliases` يظل قابلاً للتعديل. الحل: إزالة الـ alias ثم إزالة الـ primary من واجهة Netlify (تسمح بذلك أثناء القفل) ثم `PATCH` عادي.
 - **CMS:** `site_url`/`display_url` في `public/admin/config.yml` → الدومين الجديد.
+- **الشهادة:** Let's Encrypt صدرت فعلاً (`GET /sites/{id}/ssl` → `state: issued`, تنتهي 2027‑02‑10) وHTTPS يرجّع 200 بشهادة `CN=al-iman-travels.lozan.com`، وHTTP يتحوّل 301 إلى HTTPS.
+- **بناء فاشل كان يخفي التحديث:** آخر 4 نشرات فشلت (`Build script returned non-zero exit code: 2`) بسبب لقطة أضافها العميل من CMS بـ `alt: "555"` (أقل من 5 أحرف) — أُصلح الـ alt، وحُذفت لقطة مكرّرة بنفس الصورة أُنشئت من CMS باسم عربي (كانت تظهر مرتين في المعرض).
 - **ملاحظة تشغيلية:** `*.netlify.app` يظل يعمل كعنوان احتياطي، لكنه محجوب على شبكات معينة في مصر — استخدم الدومين المخصص دائماً في التواصل مع العميل.
 
 ### التالي
