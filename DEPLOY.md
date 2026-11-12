@@ -4,8 +4,8 @@
 
 | العنصر | القيمة |
 |---|---|
-| الموقع | <https://al-iman-travels.netlify.app> |
-| لوحة التحكم | <https://al-iman-travels.netlify.app/admin/> |
+| الموقع | <https://al-iman-travels.lozan.com> |
+| لوحة التحكم | <https://al-iman-travels.lozan.com/admin/> |
 | المستودع | `ksallam1011-afk/al-iman-travels` (Private) |
 | الاستضافة | Netlify — نشر تلقائي عند كل Push على `main` |
 | تسجيل الدخول | DecapBridge (بريد/Google/Microsoft) — العميل لا يحتاج GitHub |
@@ -29,7 +29,7 @@
 1. افتح <https://decapbridge.com/dashboard/sites> → **الإيمان للرحلات** → **Manage collaborators**.
 2. اكتب بريد العميل → **Send invitation email**.
 3. العميل يفتح الرابط من بريده ويضع كلمة مرور (أو يدخل بحساب Google).
-4. يدخل بعدها على <https://al-iman-travels.netlify.app/admin/> ويعدّل المحتوى.
+4. يدخل بعدها على <https://al-iman-travels.lozan.com/admin/> ويعدّل المحتوى.
 5. عند **Publish** → Commit على GitHub → Netlify يعيد البناء خلال دقيقة–3 دقائق.
 
 > العميل لا يحتاج حساب GitHub. يمكنه دعوة غيره؟ لا — الدور الافتراضي `collaborator` (تحرير فقط). ترقية الأدوار متاحة في خطط Pro.
@@ -68,7 +68,7 @@
 
 - [x] Push → Netlify build تلقائي ✅
 - [x] الموقع اللايف يفتح، `canonical` و`og:image` على الدومين الصحيح.
-- [x] الموقع عام: `https://al-iman-travels.netlify.app` يرجّع 200 لزائر غير مسجّل (بدون شاشة «This site is private»).
+- [x] الموقع عام: `https://al-iman-travels.lozan.com` و`https://al-iman-travels.netlify.app` يرجّعان 200 لزائر غير مسجّل (بدون شاشة «This site is private»).
 - [x] `/admin/` يفتح، تسجيل الدخول عبر DecapBridge يعمل.
 - [x] تعديل سعر رحلة من `/admin` → **Publish now** → Commit على GitHub باسم المحرّر → Netlify build ✅
 - [x] 5 مجموعات تظهر في لوحة التحكم.
@@ -111,8 +111,10 @@ Invoke-RestMethod -Method Patch `
 **تحقق سريع:** طلب غير مسجّل يجب أن يرجّع `200`:
 
 ```powershell
-(Invoke-WebRequest "https://al-iman-travels.netlify.app/" -UseBasicParsing).StatusCode
+(Invoke-WebRequest "https://al-iman-travels.lozan.com/" -UseBasicParsing).StatusCode
 ```
+
+> `*.netlify.app` محجوب على بعض شبكات الواي فاي في مصر — استخدم الدومين المخصص في كل الاختبارات والتواصل.
 
 > إعداد الفريق العام (`site_sso_login`) لا يمكن تغييره في الخطة الحالية (422: Account is not eligible). التجاوز على مستوى الموقع كافٍ ويثبت بعد إعادة النشر.
 > لو تكرّرت المشكلة بعد إنشاء موقع جديد: كرّر الأمر أعلاه على الـ Site ID الجديد.
@@ -144,3 +146,46 @@ Invoke-RestMethod "https://api.netlify.com/api/v1/deploy_keys" -Headers $h |
 **تحقق:** حالة آخر Deploy = `Published`، و`commit_ref` يساوي آخر commit على `main`.
 
 > لا تحذف هذا المفتاح — بدونه يتوقف النشر التلقائي من لوحة التحكم. لو اتحذف بالخطأ، كرّر الخطوات أعلاه بنفس المفتاح.
+
+---
+
+## 7) الدومين المخصص المجاني (FreeDNS)
+
+### 7.1) لماذا؟
+
+`*.netlify.app` محجوب على بعض شبكات الواي فاي المصرية (اسم الدومين وIPs الـ AWS لا يستجيبان، بينما `www.netlify.com` يفتح). الدومين المخصص يحل المشكلة لأنه اسم مختلف يشير إلى **Netlify Load Balancer** `75.2.60.5` القابل للوصول من تلك الشبكات.
+
+| العنصر | القيمة |
+|---|---|
+| الدومين | `al-iman-travels.lozan.com` |
+| المزوّد | FreeDNS — <https://freedns.afraid.org> (مجاني) |
+| نوع السجل | `A` → `75.2.60.5` |
+| الاحتياطي | `https://al-iman-travels.netlify.app` (محجوب على بعض الشبكات) |
+
+### 7.2) لماذا `A` وليس `CNAME`؟
+
+نطاقات FreeDNS العامة (`lozan.com`, `port0.org`, …) لا تسمح بإضافة `CNAME` على نطاق يشترك فيه آلاف المستخدمين، لذا الحل هو `A` record مباشر إلى `75.2.60.5`.
+
+> لا تستخدم IPs الـ AWS (`63.176.8.218`, `35.157.26.135`) التي يظهرها `Resolve-DnsName` لـ `*.netlify.app` — تبيّن أنها غير قابلة للوصول من شبكة العميل، بينما `75.2.60.5` يعمل.
+
+### 7.3) خطوات الإضافة
+
+1. سجّل في FreeDNS → **Subdomains → lozan.com → [add]**.
+2. النوع `A`، الاسم `al-iman-travels`، العنوان `75.2.60.5`، ثم اكتب كود الكابتشا → **Save**.
+3. Netlify → المشروع → **Domain management** → **Add domain** → `al-iman-travels.lozan.com` → **Verify DNS configuration**.
+4. انتظر إصدار شهادة Let's Encrypt (عادة دقائق، وقد تصل 24 ساعة).
+
+### 7.4) التحقق
+
+```powershell
+Resolve-DnsName al-iman-travels.lozan.com -Server ns1.afraid.org -Type A | Select-Object Name, IPAddress
+curl.exe -s -o NUL -w "%{http_code}`n" https://al-iman-travels.lozan.com/
+```
+
+يجب أن يرجّع السجل `75.2.60.5` فقط، والصفحة `200` بشهادة صحيحة (وليست `*.netlify.app`).
+
+### 7.5) فخّان واجهتهما
+
+- **قفل الشهادة:** أثناء إصدار الشهادة يرفض Netlify أي تعديل على `custom_domain` (422 «We're provisioning a certificate…»). `domain_aliases` يظل قابلاً للتعديل عبر API.
+- **إزالة الدومين أثناء القفل:** الواجهة ترفض إزالة الـ primary ما دام هناك alias. الحل: احذف الـ alias أولاً (API `PATCH {"domain_aliases":[]}`)، ثم **Remove domain** من الواجهة، ثم أضف الدومين الصحيح بـ `PATCH {"custom_domain":"…"}`.
+- **سجلات مكرّرة:** لو بقي سجلان `A` لنفس الاسم (مثلاً IP قديم + `75.2.60.5`)، احذف القديم من FreeDNS (تحديد الصف → **delete selected**) وتأكد من الاستجابة من `ns1.afraid.org` مباشرة قبل إعادة المحاولة.

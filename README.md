@@ -92,8 +92,8 @@ npm.cmd run preview
 
 | العنصر | القيمة |
 |---|---|
-| الموقع اللايف | <https://al-iman-travels.netlify.app> |
-| لوحة التحكم | <https://al-iman-travels.netlify.app/admin/> |
+| الموقع اللايف | <https://al-iman-travels.lozan.com> |
+| لوحة التحكم | <https://al-iman-travels.lozan.com/admin/> |
 | المستودع | <https://github.com/ksallam1011-afk/al-iman-travels> (Private) |
 | الاستضافة | Netlify — نشر تلقائي عند كل Push على `main` |
 | تسجيل الدخول للوحة | DecapBridge (بريد إلكتروني أو Google/Microsoft) |
@@ -102,7 +102,7 @@ npm.cmd run preview
 
 1. صاحب الموقع يضيف بريد العميل من [لوحة DecapBridge](https://decapbridge.com/dashboard/sites) → الموقع → **Manage collaborators** → إدخال البريد → **Send invitation email**.
 2. العميل يفتح رابط الدعوة من بريده ويضع كلمة مرور (أو يدخل بحساب Google).
-3. بعدها يدخل مباشرة على `https://al-iman-travels.netlify.app/admin/` ويعدّل المحتوى.
+3. بعدها يدخل مباشرة على `https://al-iman-travels.lozan.com/admin/` ويعدّل المحتوى.
 4. عند الضغط **Publish** يُعمل Commit على GitHub → Netlify يعيد البناء → الموقع يتحدّث خلال دقيقة–3 دقائق.
 
 > لا يحتاج العميل حساب GitHub. الإدارة كلها بالبريد من DecapBridge.

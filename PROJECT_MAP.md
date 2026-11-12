@@ -136,7 +136,7 @@
 | P5 | الشعار + درجة الأزرق السماوي النهائية + الخط (Cairo/Tajawal) | PENDING | هوية بصرية |
 | P6 | صور/فيديوهات حقيقية + **موافقة مكتوبة** من أصحاب الآراء | PENDING | قانوني/محتوى |
 | P7 | جدول صيف 2027: وجهات، تواريخ، ليالي، أسعار، سياسة السعر والإلغاء | PENDING | قلب المحتوى — البيانات الحالية تجريبية |
-| P8 | الدومين + حساب الاستضافة + بريد المالك | ✅ Netlify `al-iman-travels.netlify.app` — الدومين المخصص اختياري | مغلق |
+| P8 | الدومين + حساب الاستضافة + بريد المالك | ✅ Netlify + دومين مخصص مجاني `al-iman-travels.lozan.com` (FreeDNS) | مغلق |
 | P9 | قرار: إنستجرام/تيك توك ضمن الأزرار؟ | PENDING | نطاق |
 | P10 | فيديوهات الآراء: لا رفع MP4 من CMS | ✅ قرار: رابط يوتيوب أو مسار MP4 يُنسخ يدوياً إلى `public/` | حد موثّق |
 | P11 | حذف المحتوى التجريبي (`badge: "بيانات تجريبية"` + 3 آراء وهمية + 3 لقطات `demo-*`) قبل الإطلاق | PENDING | مصداقية |
@@ -234,7 +234,7 @@
 ### 2026-11-12 — النشر على Netlify + DecapBridge ✅
 - Git 2.56.0.4 مثبت عبر winget؛ مستودع محلي + commit أولي.
 - GitHub: `ksallam1011-afk/al-iman-travels` (Private) — push لفرع `main`.
-- Netlify site `abbe1ae1-e62f-474e-8684-8abf0a472b9d` → `https://al-iman-travels.netlify.app`، مربوط عبر **Deploy Key** + Webhook (`https://api.netlify.com/hooks/github`) على أحداث push/pull_request/delete.
+- Netlify site `abbe1ae1-e62f-474e-8684-8abf0a472b9d` → `https://al-iman-travels.netlify.app` (الاحتياطي) و`https://al-iman-travels.lozan.com` (الدومين المخصص)، مربوط عبر **Deploy Key** + Webhook (`https://api.netlify.com/hooks/github`) على أحداث push/pull_request/delete.
 - `astro.config.mjs`: `site = process.env.SITE_URL || process.env.URL` — الدومين يُلتقط تلقائياً من Netlify.
 - DecapBridge site `e7b6d042-da74-417a-a4ce-2ffd4d287cfb` بنوع **PKCE**، وتوكن Fine-grained PAT بصلاحية Contents فقط على المستودع.
 - `config.yml`: `backend.name: git-gateway` + `auth_type: pkce` + `base_url/auth_endpoint/auth_token_endpoint/gateway_url` + `commit_messages` + `auth` claims + `site_url/display_url`.
@@ -246,6 +246,15 @@
 - **النشر توقف:** مفتاح Deploy Key اتشال من GitHub، فكل build يفشل بـ `Permission denied (publickey)` — 4 تعديلات من `/admin` لم تُنشر. أُعيد المفتاح (read-only) من `GET /api/v1/deploy_keys` → GitHub → Settings → Deploy keys، وأُعيد البناء بنجاح (`0788fc8`).
 - تحقق: الموقع 200 لزائر غير مسجّل | `/admin/` 200 | `published_deploy` = آخر commit | `sso_login=false`.
 - التوثيق: `DEPLOY.md` قسم 6 (6.1 الخاص بالوصول، 6.2 الخاص بالـ Deploy Key).
+
+### 2026-11-12 — دومين مخصص مجاني (FreeDNS) ✅
+- **المشكلة:** شبكات مصرية (Wi‑Fi) تحجب `*.netlify.app` نفسه — `www.netlify.com` و`app.netlify.com` يفتحان، لكن اسم `*.netlify.app` وIPs الـ AWS (`63.176.8.218`, `35.157.26.135`) لا يستجيبان (timeout). الحجب على الاسم/IPs لا على Netlify ككل.
+- **الحل:** دومين فرعي مجاني من FreeDNS (afraid.org) — `al-iman-travels.lozan.com` (نطاق `lozan.com` عام على FreeDNS ومتاح على Netlify).
+- **DNS:** سجل `A` واحد → `75.2.60.5` (Netlify Load Balancer العام) وليس IPs الـ AWS، لأن `75.2.60.5` قابل للوصول من شبكة المستخدم بينما الاثنان الآخران لا. سجلات FreeDNS العامة لا تسمح بـ CNAME على النطاق الجذر، لذا A record هو الخيار.
+- **Netlify:** `custom_domain = al-iman-travels.lozan.com` عبر API؛ «DNS verification was successful» ظهر في الواجهة ثم بدأ إصدار شهادة Let's Encrypt.
+- **درس API:** أثناء إصدار الشهادة يقفل Netlify تعديل `custom_domain` (422 «provisioning a certificate»)، لكن `domain_aliases` يظل قابلاً للتعديل. الحل: إزالة الـ alias ثم إزالة الـ primary من واجهة Netlify (تسمح بذلك أثناء القفل) ثم `PATCH` عادي.
+- **CMS:** `site_url`/`display_url` في `public/admin/config.yml` → الدومين الجديد.
+- **ملاحظة تشغيلية:** `*.netlify.app` يظل يعمل كعنوان احتياطي، لكنه محجوب على شبكات معينة في مصر — استخدم الدومين المخصص دائماً في التواصل مع العميل.
 
 ### التالي
 - استبدال المحتوى التجريبي (P6/P7/P11/P12): جدول صيف 2027 الحقيقي، صور/فيديوهات حقيقية، 3 آراء + 3 لقطات حقيقية بموافقات.
