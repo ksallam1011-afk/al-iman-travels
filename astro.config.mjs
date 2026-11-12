@@ -3,11 +3,12 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 /**
- * TODO(P8): عيّن SITE_URL قبل النشر، مثال:
- *   SITE_URL=https://al-iman-travels.com
- * بدونه: لا canonical مطلق، لا sitemap.xml، وصورة المشاركة قد لا تظهر على واتساب.
+ * أولوية الدومين:
+ *   1) SITE_URL — يُعيّن يدوياً للدومين المخصص.
+ *   2) URL — يوفّره Netlify تلقائياً (يشمل الدومين المخصص بعد ربطه).
+ * بدونهما: لا canonical مطلق، لا sitemap.xml، وصورة المشاركة قد لا تظهر على واتساب.
  */
-const site = process.env.SITE_URL;
+const site = process.env.SITE_URL || process.env.URL || undefined;
 
 if (!site) {
   console.log(

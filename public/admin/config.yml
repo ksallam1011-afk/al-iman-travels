@@ -1,19 +1,35 @@
-# TODO(P4): استبدل OWNER/REPO بمستودع GitHub الحقيقي.
-# بعد إنشاء الموقع على DecapBridge أضف:
-#   base_url: https://<your-decapbridge-domain>
-#   auth_endpoint: auth
+# المصادقة عبر DecapBridge (PKCE) — يتيح للعميل الدخول بالبريد/Google بدون حساب GitHub.
+# الموقع: https://decapbridge.com/dashboard/sites
 backend:
-  name: github
-  repo: OWNER/REPO
+  name: git-gateway
+  repo: ksallam1011-afk/al-iman-travels
   branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/e7b6d042-da74-417a-a4ce-2ffd4d287cfb/pkce
+  auth_token_endpoint: /sites/e7b6d042-da74-417a-a4ce-2ffd4d287cfb/token
+  gateway_url: https://gateway.decapbridge.com
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    update: "Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    delete: "Delete {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    uploadMedia: "Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    deleteMedia: "Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+
+# حقول هوية المحرّر (اختياري، موصى به مع PKCE)
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
 
 # يتيح التعديل محلياً عبر `npm run cms` بدون GitHub أو OAuth.
 # في الإنتاج يُتجاهل تلقائياً ويُستخدم backend أعلاه.
 local_backend: true
 
 locale: ar
-site_url: https://example.com
-display_url: https://example.com
+site_url: https://al-iman-travels.netlify.app
+display_url: https://al-iman-travels.netlify.app
 logo_url: /favicon.svg
 
 media_folder: "src/assets/uploads"
