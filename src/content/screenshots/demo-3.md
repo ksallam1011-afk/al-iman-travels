@@ -1,9 +1,9 @@
 ---
-image: /src/assets/uploads/whatsapp-image-2026-11-10-at-8.02.22-pm.jpeg
-alt: نموذج تجريبي للقطة 3 — استبدلها بسكرين شوت حقيقي من واتساب
+image: /src/assets/uploads/3f0e3c5a-d9a2-45b2-9744-7647af7a214e.jpeg
+alt: ًًًًًًًُ
 caption: نموذج تجريبي — استبدل اللقطة
-frame: portrait
+frame: auto
 fit: contain
 order: 3
-consent: true
+consent: false
 ---
