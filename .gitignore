@@ -20,3 +20,4 @@ desktop.ini
 # سجلات
 *.log
 npm-debug.log*
+deploy.zip
