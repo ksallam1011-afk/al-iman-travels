@@ -107,6 +107,8 @@ npm.cmd run preview
 
 > لا يحتاج العميل حساب GitHub. الإدارة كلها بالبريد من DecapBridge.
 
+> **مهم:** الموقع يجب أن يبقى **عاماً**. لو ظهرت شاشة «This site is private» فهذا خيار Edge Access في Netlify — راجع `DEPLOY.md` قسم 6 لإيقافه.
+
 ### الدومين
 
 - Netlify يوفّر `URL` تلقائياً، و`astro.config.mjs` يستخدمه إن لم يوجد `SITE_URL`.

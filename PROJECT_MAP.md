@@ -241,6 +241,12 @@
 - **اختبار E2E:** تسجيل دخول من `/admin` اللايف عبر DecapBridge (Google) → تعديل سعر رحلة → Publish now → Commit `Update رحلة “dahab” … via DecapBridge` → Netlify build ✅ (ثم أُعيد السعر الأصلي عبر commit مباشر).
 - العميل لا يحتاج GitHub: يُدعى بالبريد من لوحة DecapBridge.
 
+### 2026-11-12 — إصلاح وصول الزوار + استعادة النشر ✅
+- **الموقع كان خاصاً:** `sso_login = true` على مستوى الموقع (وضع Netlify الافتراضي الجديد **Edge Access**)، فكان الزوار والعميل يرون «This site is private — Sign in with an invited Netlify account». أُوقف بـ `PATCH /sites/{id} {"sso_login": false}`؛ إعداد الفريق العام لا يمكن تعديله على الخطة الحالية (422).
+- **النشر توقف:** مفتاح Deploy Key اتشال من GitHub، فكل build يفشل بـ `Permission denied (publickey)` — 4 تعديلات من `/admin` لم تُنشر. أُعيد المفتاح (read-only) من `GET /api/v1/deploy_keys` → GitHub → Settings → Deploy keys، وأُعيد البناء بنجاح (`0788fc8`).
+- تحقق: الموقع 200 لزائر غير مسجّل | `/admin/` 200 | `published_deploy` = آخر commit | `sso_login=false`.
+- التوثيق: `DEPLOY.md` قسم 6 (6.1 الخاص بالوصول، 6.2 الخاص بالـ Deploy Key).
+
 ### التالي
 - استبدال المحتوى التجريبي (P6/P7/P11/P12): جدول صيف 2027 الحقيقي، صور/فيديوهات حقيقية، 3 آراء + 3 لقطات حقيقية بموافقات.
 - دعوة العميل بالبريد من DecapBridge (يحتاج بريده).

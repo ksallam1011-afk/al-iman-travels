@@ -68,6 +68,7 @@
 
 - [x] Push → Netlify build تلقائي ✅
 - [x] الموقع اللايف يفتح، `canonical` و`og:image` على الدومين الصحيح.
+- [x] الموقع عام: `https://al-iman-travels.netlify.app` يرجّع 200 لزائر غير مسجّل (بدون شاشة «This site is private»).
 - [x] `/admin/` يفتح، تسجيل الدخول عبر DecapBridge يعمل.
 - [x] تعديل سعر رحلة من `/admin` → **Publish now** → Commit على GitHub باسم المحرّر → Netlify build ✅
 - [x] 5 مجموعات تظهر في لوحة التحكم.
@@ -78,7 +79,7 @@
 - [ ] موافقات مكتوبة من أصحاب الآراء واللقطات.
 - [ ] الشعار النهائي (الحالي حرف «إ»).
 - [ ] رابط صفحة فيسبوك الدائم (الحالي رابط مشاركة منشور).
-- [ ] دعوة العميل بالبريد.
+- [x] دعوة العميل بالبريد — أُرسلت إلى `yousef.beek50100@gmail.com` (بانتظار قبوله).
 
 ## 5) ملاحظات
 
@@ -87,3 +88,59 @@
 - **OneDrive:** المشروع داخل OneDrive؛ Git شغال، لكن يُفضّل نسخة خارج OneDrive لتجنّب تعارض المزامنة أثناء البناء.
 - **التراجع:** أي تعديل غلط = Revert من GitHub، أو `git revert` — النشر السابق يرجع.
 - **`/admin` محجوب عن الفهرسة** عبر `X-Robots-Tag` و`robots.txt`.
+
+---
+
+## 6) مشكلة: الموقع يطلب تسجيل دخول Netlify
+
+**الأعراض:** فتح الموقع يعرض «This site is private — Sign in with an invited Netlify account to view it» أو يحوّلك إلى `app.netlify.com/edge-access`.
+
+**السبب:** خيار **Edge Access / Site protection** مفعّل على الموقع (`sso_login = true`)، وهو الافتراضي لحسابات الفريق الجديدة على Netlify. هذا يمنع الزوار والعميل من رؤية الموقع.
+
+**الحل (تم ✅):** تعطيله على مستوى الموقع:
+
+```powershell
+$h = @{ Authorization = "Bearer $env:NETLIFY_TOKEN"; "Content-Type" = "application/json" }
+Invoke-RestMethod -Method Patch `
+  -Uri "https://api.netlify.com/api/v1/sites/abbe1ae1-e62f-474e-8684-8abf0a472b9d" `
+  -Headers $h -Body '{"sso_login": false}'
+```
+
+أو من الواجهة: Netlify → الموقع → **Site configuration → Access & security → Edge Access** → إيقاف الحماية.
+
+**تحقق سريع:** طلب غير مسجّل يجب أن يرجّع `200`:
+
+```powershell
+(Invoke-WebRequest "https://al-iman-travels.netlify.app/" -UseBasicParsing).StatusCode
+```
+
+> إعداد الفريق العام (`site_sso_login`) لا يمكن تغييره في الخطة الحالية (422: Account is not eligible). التجاوز على مستوى الموقع كافٍ ويثبت بعد إعادة النشر.
+> لو تكرّرت المشكلة بعد إنشاء موقع جديد: كرّر الأمر أعلاه على الـ Site ID الجديد.
+
+### 6.2) مشكلة: النشر من `/admin` يفشل — `Permission denied (publickey)`
+
+**الأعراض:** تعديل من لوحة التحكم → Publish → الـ Commit يظهر على GitHub، لكن Netlify build يفشل عند `preparing repo`:
+
+```
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+```
+
+**السبب:** مفتاح **Deploy Key** الخاص بـ Netlify اتشال من إعدادات المستودع على GitHub، فبقى Netlify مش قادر يقرأ الكود الخاص (Private repo). الموقع يظل شغّالاً لكنه يعرض آخر نسخة ناجحة فقط، وكل تعديلات العميل لا تظهر.
+
+**الحل (تم ✅):**
+
+1. هات المفتاح العام من Netlify:
+
+```powershell
+$h = @{ Authorization = "Bearer $env:NETLIFY_TOKEN" }
+Invoke-RestMethod "https://api.netlify.com/api/v1/deploy_keys" -Headers $h |
+  Select-Object id, public_key
+```
+
+2. GitHub → المستودع → **Settings → Deploy keys → Add deploy key** → الصق `public_key` → **Allow write access: بدون تحديد** (قراءة فقط كافية) → **Add key**.
+3. أعد بناء الموقع: Netlify → Deploys → **Trigger deploy → Deploy project** (أو API `POST /sites/{id}/builds`).
+
+**تحقق:** حالة آخر Deploy = `Published`، و`commit_ref` يساوي آخر commit على `main`.
+
+> لا تحذف هذا المفتاح — بدونه يتوقف النشر التلقائي من لوحة التحكم. لو اتحذف بالخطأ، كرّر الخطوات أعلاه بنفس المفتاح.

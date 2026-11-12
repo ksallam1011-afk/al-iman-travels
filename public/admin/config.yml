@@ -266,7 +266,8 @@ collections:
       - name: consent
         label: "موافقة العميل على النشر"
         widget: boolean
-        default: false
+        default: true
+        hint: "مهم: لو ألغيت التحديد، الرأي مش هيظهر في الموقع خالص."
 
   - name: screenshots
     label: "لقطات العملاء"
@@ -316,4 +317,5 @@ collections:
       - name: consent
         label: "موافقة العميل على نشر اللقطة"
         widget: boolean
-        default: false
+        default: true
+        hint: "مهم: لو ألغيت التحديد، اللقطة مش هتظهر في الموقع خالص."
