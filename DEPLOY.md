@@ -1,12 +1,20 @@
 # النشر — الإيمان للرحلات
 
-الهدف: الموقع يبقى لايف على دومين، والعميل يدخل `/admin` ويضيف/يعدّل المحتوى، وكل حفظ يعمل Commit على GitHub → إعادة نشر تلقائية.
+**تم النشر ✅**
+
+| العنصر | القيمة |
+|---|---|
+| الموقع | <https://al-iman-travels.netlify.app> |
+| لوحة التحكم | <https://al-iman-travels.netlify.app/admin/> |
+| المستودع | `ksallam1011-afk/al-iman-travels` (Private) |
+| الاستضافة | Netlify — نشر تلقائي عند كل Push على `main` |
+| تسجيل الدخول | DecapBridge (بريد/Google/Microsoft) — العميل لا يحتاج GitHub |
 
 ## المعمارية
 
 ```
 العميل → /admin (Decap CMS)
-        → DecapBridge (تسجيل الدخول بـ GitHub)
+        → DecapBridge (تسجيل دخول + دعوة بالبريد)
         → Commit على GitHub (main)
         → Netlify Build تلقائي (npm run build)
         → نشر dist/ على CDN
@@ -16,125 +24,66 @@
 
 ---
 
-## 0) المتطلبات
+## 1) إدارة العميل
 
-| العنصر | مين يعمله |
-|---|---|
-| Git for Windows | تثبيت على الجهاز |
-| حساب GitHub + مستودع | صاحب المشروع |
-| حساب Netlify (أو Cloudflare Pages) | صاحب المشروع |
-| حساب DecapBridge | صاحب المشروع (تسجيل بـ GitHub) |
-| حساب GitHub للعميل بصلاحية **Write** على المستودع | العميل |
+1. افتح <https://decapbridge.com/dashboard/sites> → **الإيمان للرحلات** → **Manage collaborators**.
+2. اكتب بريد العميل → **Send invitation email**.
+3. العميل يفتح الرابط من بريده ويضع كلمة مرور (أو يدخل بحساب Google).
+4. يدخل بعدها على <https://al-iman-travels.netlify.app/admin/> ويعدّل المحتوى.
+5. عند **Publish** → Commit على GitHub → Netlify يعيد البناء خلال دقيقة–3 دقائق.
 
-> **مهم:** Decap CMS بيعدّل ملفات في GitHub، فالعميل محتاج حساب GitHub وصلاحية كتابة على المستودع. مفيش تسجيل دخول بالإيميل فقط في هذا المسار.
+> العميل لا يحتاج حساب GitHub. يمكنه دعوة غيره؟ لا — الدور الافتراضي `collaborator` (تحرير فقط). ترقية الأدوار متاحة في خطط Pro.
 
----
+### إيقاف عميل
 
-## 1) تثبيت Git (مرة واحدة)
-
-```powershell
-winget install --id Git.Git -e --source winget
-```
-
-أغلق الطرفية وافتحها تاني، ثم تأكد:
-
-```powershell
-git --version
-```
+نفس الصفحة → **Manage collaborators** → حذف/إيقاف العضو. لا حاجة لتغيير أي شيء في الكود.
 
 ---
 
-## 2) إنشاء المستودع ودفع الكود
+## 2) تفاصيل الربط (للمرجع)
 
-1. اعمل مستودع جديد على GitHub — **Private** أفضل (المحتوى والصور مش لازم يكونوا عامين).
-2. من مجلد المشروع:
+### Netlify
 
-```powershell
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/<USER>/<REPO>.git
-git push -u origin main
-```
+- **Site ID:** `abbe1ae1-e62f-474e-8684-8abf0a472b9d`
+- **Build command:** `npm run build` · **Publish directory:** `dist` · **Node:** 22
+- الربط بالمستودع عبر **Deploy Key** (وليس GitHub App) + Webhook على المستودع.
+- `netlify.toml` يضبط البناء، كاش `/_astro/*`، ومنع فهرسة `/admin/*`.
 
-> `.gitignore` موجود بالفعل ويستبعد `node_modules` و`dist` و`.astro`.
+### DecapBridge
 
----
+- **Site ID:** `e7b6d042-da74-417a-a4ce-2ffd4d287cfb`
+- النوع: **PKCE** (يدعم Google/Microsoft/كلمة مرور).
+- التوكن المستخدم: Fine-grained PAT باسم «DecapBridge CMS» — صلاحية **Contents: Read and write** على هذا المستودع فقط، بلا تاريخ انتهاء.
+- إن أردت إبطال التوكن: GitHub → Settings → Developer settings → Fine-grained tokens → حذفه، ثم أنشئ واحداً جديداً وحدّثه في DecapBridge.
 
-## 3) النشر على Netlify
+### الدومين
 
-1. <https://app.netlify.com> → **Add new site → Import an existing project** → GitHub → اختر المستودع.
-2. الإعدادات (موجودة في `netlify.toml` لكن أكّدها):
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-   - **Node version:** `22`
-3. **Site settings → Environment variables** أضف:
-   - `SITE_URL` = `https://<الدومين>` (مثال: `https://aliman-travels.netlify.app` أو الدومين المخصص)
-4. Deploy. أول نشر هياخد دقيقة–دقيقتين.
-5. بعد النشر: **Domain settings** اربط الدومين المخصص (لو موجود).
-
-> `netlify.toml` فيه كاش طويل لأصول `/_astro/*` ومنع فهرسة `/admin`.
+- `astro.config.mjs` يستخدم `SITE_URL` إن وُجد، وإلا `URL` الذي يوفّره Netlify تلقائياً.
+- لربط دومين مخصص: Netlify → **Domain settings** → أضف الدومين وحدّث DNS.
+- بعد الربط يمكنك تعيين `SITE_URL=https://your-domain.com` في Netlify → Environment variables (اختياري لكن يثبّت canonical).
 
 ---
 
-## 4) ربط DecapBridge (تسجيل دخول العميل)
+## 3) الاختبارات التي تمّت
 
-1. <https://decapbridge.com> → Sign up بـ GitHub.
-2. **Create site** → اربطه بالمستودع `<USER>/<REPO>` والفرع `main`.
-3. هيطلع لك رابط أساسي بالشكل: `https://<site>.decapbridge.com`.
-4. عدّل `public/admin/config.yml`:
+- [x] Push → Netlify build تلقائي ✅
+- [x] الموقع اللايف يفتح، `canonical` و`og:image` على الدومين الصحيح.
+- [x] `/admin/` يفتح، تسجيل الدخول عبر DecapBridge يعمل.
+- [x] تعديل سعر رحلة من `/admin` → **Publish now** → Commit على GitHub باسم المحرّر → Netlify build ✅
+- [x] 5 مجموعات تظهر في لوحة التحكم.
 
-```yaml
-backend:
-  name: github
-  repo: <USER>/<REPO>
-  branch: main
-  base_url: https://<site>.decapbridge.com
-  auth_endpoint: auth
-```
+## 4) قبل تسليم العميل (مطلوب)
 
-5. عدّل كذلك:
+- [ ] حذف/استبدال المحتوى التجريبي: 3 رحلات، 3 آراء، 3 لقطات `demo-*`.
+- [ ] موافقات مكتوبة من أصحاب الآراء واللقطات.
+- [ ] الشعار النهائي (الحالي حرف «إ»).
+- [ ] رابط صفحة فيسبوك الدائم (الحالي رابط مشاركة منشور).
+- [ ] دعوة العميل بالبريد.
 
-```yaml
-site_url: https://<الدومين>
-display_url: https://<الدومين>
-```
+## 5) ملاحظات
 
-6. اعمل Commit + Push → Netlify هيعيد النشر تلقائياً.
-
----
-
-## 5) صلاحية العميل
-
-1. GitHub → المستودع → **Settings → Collaborators → Add people** → أضف حساب العميل بصلاحية **Write**.
-2. ابعت للعميل:
-   - رابط لوحة التحكم: `https://<الدومين>/admin/`
-   - يقول له: يسجّل دخول بـ GitHub (زر Login with GitHub) → يختار المستودع → يبدأ يعدّل.
-3. أول تجربة: يعدّل سعر رحلة → **Publish → Publish now** → خلال دقيقة–3 دقائق الموقع يتحدّث.
-
-> واجهة Decap إنجليزية، لكن أسماء الأقسام والحقول عربية. دليل الاستخدام في `README.md`.
-
----
-
-## 6) اختبار ما بعد النشر
-
-- [ ] الموقع يفتح على الدومين بدون أخطاء Console.
-- [ ] `https://<الدومين>/robots.txt` فيه `Disallow: /admin` و`Sitemap`.
-- [ ] `https://<الدومين>/sitemap-index.xml` يفتح.
-- [ ] `og:image` يفتح: `https://<الدومين>/og/cover.jpg`.
-- [ ] `/admin/` يفتح ويعرض الأقسام الخمسة بعد تسجيل الدخول.
-- [ ] تعديل تجريبي → Publish → الموقع يتحدّث.
-- [ ] رفع صورة من `/admin` → تظهر في الموقع (التحسين عبر Astro).
-- [ ] حذف/استبدال المحتوى التجريبي قبل تسليم العميل.
-
----
-
-## 7) ملاحظات
-
-- **المحتوى التجريبي:** 3 رحلات، 3 آراء، 3 لقطات `demo-*` — تُحذف قبل الإطلاق.
 - **الصور:** تُرفع إلى `src/assets/uploads` وتُحسَّن تلقائياً (WebP/AVIF + srcset).
 - **الفيديو:** يوتيوب أو مسار MP4 يدوي في `public/videos/`.
-- **`SITE_URL`:** لو نسيته، الـ canonical وOG هيشاوروا على localhost ومفيش sitemap.
 - **OneDrive:** المشروع داخل OneDrive؛ Git شغال، لكن يُفضّل نسخة خارج OneDrive لتجنّب تعارض المزامنة أثناء البناء.
 - **التراجع:** أي تعديل غلط = Revert من GitHub، أو `git revert` — النشر السابق يرجع.
+- **`/admin` محجوب عن الفهرسة** عبر `X-Robots-Tag` و`robots.txt`.

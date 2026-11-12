@@ -1,7 +1,7 @@
 # PROJECT_MAP — الإيمان للرحلات
 
-> الحالة: **M1–M4 منفّذة ومُتحقَّقة، M5 محلياً يعمل (الكتابة على القرص مؤكدة)، معرض لقطات العملاء مضاف**. المسار: Decap CMS + DecapBridge.
-> تاريخ الإعداد: 2026-11-11 | المنطقة الزمنية للنظام: +02:00 | Node: v24.22.2 | npm: 11.19.1
+> الحالة: **منشور على Netlify ✅ — M1–M5 منفّذة ومُتحقَّقة، M6 ينتظر المحتوى الحقيقي**. المسار: Astro + Decap CMS + DecapBridge + Netlify.
+> تاريخ النشر: 2026-11-12 | المنطقة الزمنية للنظام: +02:00 | Node: v24.22.2 | npm: 11.19.1
 
 ---
 
@@ -18,9 +18,9 @@
 | Images | sharp | 0.35.5 | عبر خدمة صور Astro (AVIF/WebP + srcset) |
 | CMS | Decap CMS (CDN مثبت الإصدار) | 3.17.3 | يُحمّل من `unpkg` على `/admin` فقط — لا يدخل حزمة الموقع |
 | CMS محلي | `decap-server` | 3.11.6 | proxy على `localhost:8081` — يكتب على القرص بلا GitHub/OAuth |
-| CMS auth | GitHub backend + DecapBridge OAuth | — | **ممنوع** Netlify Identity / Git Gateway (Deprecated) |
+| CMS auth | DecapBridge (PKCE) + `git-gateway` | — | دعوة بالبريد/Google — العميل لا يحتاج GitHub |
 | Sitemap | `@astrojs/sitemap` | 3.7.4 | |
-| Deploy | Netlify (أو Cloudflare Pages) | — | نشر `dist/` فقط، بلا adapter |
+| Deploy | **Netlify** | — | نشر `dist/` فقط + Deploy Key + Webhook |
 | Icons | Inline SVG | — | لا مكتبة أيقونات (3 أيقونات فقط) |
 | Motion | CSS transitions | — | لا Framer Motion / لا React |
 
@@ -131,12 +131,12 @@
 |---|---|---|---|
 | P1 | رقم واتساب E164 + نص الرسالة الافتراضية | ✅ `201024805115` (2026-11-11) | مغلق |
 | P2 | رابط صفحة فيسبوك | ✅ `facebook.com/share/p/1Lm3M35rU2` — **ملاحظة:** رابط مشاركة منشور وليس رابط صفحة دائم؛ يُفضّل رابط الصفحة | مغلق مؤقتاً |
-| P3 | **تثبيت Git for Windows** (غير موجود على الجهاز) | **BLOCKER للنشر فقط** — التعديل المحلي يعمل عبر `decap-server` | يمنع commit/push من `/admin` في الإنتاج |
-| P4 | مستودع GitHub + DecapBridge site/OAuth + تعبئة `backend.repo` و`site_url`/`display_url` | **BLOCKER للنشر فقط** | `/admin` محلياً يعمل؛ الإنتاج لا |
+| P3 | **تثبيت Git for Windows** | ✅ Git 2.56.0.4 (2026-11-12) | مغلق |
+| P4 | مستودع GitHub + DecapBridge site/OAuth + تعبئة `backend` | ✅ `ksallam1011-afk/al-iman-travels` + DecapBridge site `e7b6d042…` | مغلق |
 | P5 | الشعار + درجة الأزرق السماوي النهائية + الخط (Cairo/Tajawal) | PENDING | هوية بصرية |
 | P6 | صور/فيديوهات حقيقية + **موافقة مكتوبة** من أصحاب الآراء | PENDING | قانوني/محتوى |
 | P7 | جدول صيف 2027: وجهات، تواريخ، ليالي، أسعار، سياسة السعر والإلغاء | PENDING | قلب المحتوى — البيانات الحالية تجريبية |
-| P8 | الدومين + حساب الاستضافة + بريد المالك | PENDING | نشر |
+| P8 | الدومين + حساب الاستضافة + بريد المالك | ✅ Netlify `al-iman-travels.netlify.app` — الدومين المخصص اختياري | مغلق |
 | P9 | قرار: إنستجرام/تيك توك ضمن الأزرار؟ | PENDING | نطاق |
 | P10 | فيديوهات الآراء: لا رفع MP4 من CMS | ✅ قرار: رابط يوتيوب أو مسار MP4 يُنسخ يدوياً إلى `public/` | حد موثّق |
 | P11 | حذف المحتوى التجريبي (`badge: "بيانات تجريبية"` + 3 آراء وهمية + 3 لقطات `demo-*`) قبل الإطلاق | PENDING | مصداقية |
@@ -153,8 +153,8 @@
 | M2 ✅ | Hero + جدول/كروت الرحلات من المحتوى | إضافة ملف رحلة جديد تظهر بلا تعديل كود |
 | M3 ✅ | آراء + فيديو + `<dialog>` | صفر iframe/video في HTML الأولي؛ الفيديو يُحقن عند الفتح ويُفرَّغ عند الإغلاق |
 | M4 ✅ | CTA واتساب/فيسبوك + SEO/JSON-LD | `wa.me` من كل بطاقة + canonical/OG/Twitter + JSON-LD (`TravelAgency` + 3 `Offer`) + `robots.txt` + sitemap عند `SITE_URL` |
-| M5 ⏳ | Decap `/admin` + GitHub OAuth + ربط الصور | **محلياً ✅**: تعديل سعر → حفظ على القرص + مجموعة لقطات العملاء. **الإنتاج:** ينتظر P3/P4 |
-| M6 🟡 | QA وتسليم | Lighthouse: A11y = 100، SEO = 100، Best Practices = 100؛ لا Overflow أفقي؛ معرض اللقطات مُتحقَّق (كل اتجاهات التنقل). يتبقى المحتوى الحقيقي P6/P7/P11/P12 |
+| M5 ✅ | Decap `/admin` + DecapBridge + ربط الصور | محلياً: تعديل → حفظ على القرص. الإنتاج: تعديل سعر → **Publish now** → Commit باسم المحرّر → Netlify build ✅ |
+| M6 🟡 | QA وتسليم | Lighthouse: A11y = 100، SEO = 100، Best Practices = 100؛ لا Overflow أفقي؛ معرض اللقطات مُتحقَّق. يتبقى المحتوى الحقيقي P6/P7/P11/P12 |
 
 **التقدير:** 5–6 أيام عمل (M5 تعتمد على P3/P4).
 
@@ -164,13 +164,13 @@
 
 | الخطر | الاحتمال | التخفيف |
 |---|---|---|
-| Netlify Identity/Git Gateway موقوفة | مؤكد | GitHub backend + DecapBridge OAuth؛ البديل: المطور يعدّل (نفس نموذج المحتوى، بلا إعادة عمل) |
+| Netlify Identity/Git Gateway موقوفة | مؤكد | DecapBridge PKCE + `git-gateway`؛ البديل: المطور يعدّل (نفس نموذج المحتوى، بلا إعادة عمل) |
 | تعارض مسار صور Decap مع Astro | ✅ مُعالَج | `import.meta.glob` يطابق `public_folder` + `postbuild` ينسخ الأصل لمعاينات `/admin` |
 | حزم Decap مهجورة (trim, @hapi/joi, react-waypoint, uuid@8) | مؤكد | الإصدار مثبت (3.17.3) عبر CDN؛ الترقية قرار واعٍ لا تلقائي؛ لا تدخل حزمة الزائر |
 | واجهة `/admin` إنجليزية | مؤكد | التسميات عربية؛ شرح للمالك بخطوات مصوّرة |
 | فيديو MP4 يستهلك الباندويث | متوسط | لا رفع MP4 عبر CMS؛ يوتيوب أولاً، وMP4 يدوي صغير عند الضرورة |
 | المالك يُدخل تاريخاً/سعراً خاطئاً | متوسط | قيود Zod + قيود مطابقة في `config.yml`؛ فشل البناء يبقي آخر نشر ناجح |
-| Git/GitHub غير مهيأ | مؤكد | يمنع النشر من `/admin` فقط؛ P3/P4 قبل الإطلاق |
+| Git/GitHub غير مهيأ | ✅ مُعالَج | Git مثبت + مستودع GitHub + Deploy Key + Webhook؛ النشر التلقائي مُتحقَّق |
 
 ---
 
@@ -231,8 +231,18 @@
 - التحقق: 9/9 اتجاهات تنقل (3 لقطات × 3 بدايات) تهبط على `0 / -843 / -1685` بدقة | الأزرار والكيبورد يعملان | حدّان معطّلان صحيحاً | السحب يُحدّث العدّاد | Lightbox يفتح/يغلق | `overflowX = 0` | 0 أخطاء Console | `astro check` 0/0/0.
 - ملاحظة: أثناء اختبار CMS أُنشئ رأي تجريبي تالف (`quote: "."`) — حُذف، وأُعيدت الآراء التجريبية الثلاثة من ناتج البناء السابق.
 
+### 2026-11-12 — النشر على Netlify + DecapBridge ✅
+- Git 2.56.0.4 مثبت عبر winget؛ مستودع محلي + commit أولي.
+- GitHub: `ksallam1011-afk/al-iman-travels` (Private) — push لفرع `main`.
+- Netlify site `abbe1ae1-e62f-474e-8684-8abf0a472b9d` → `https://al-iman-travels.netlify.app`، مربوط عبر **Deploy Key** + Webhook (`https://api.netlify.com/hooks/github`) على أحداث push/pull_request/delete.
+- `astro.config.mjs`: `site = process.env.SITE_URL || process.env.URL` — الدومين يُلتقط تلقائياً من Netlify.
+- DecapBridge site `e7b6d042-da74-417a-a4ce-2ffd4d287cfb` بنوع **PKCE**، وتوكن Fine-grained PAT بصلاحية Contents فقط على المستودع.
+- `config.yml`: `backend.name: git-gateway` + `auth_type: pkce` + `base_url/auth_endpoint/auth_token_endpoint/gateway_url` + `commit_messages` + `auth` claims + `site_url/display_url`.
+- **اختبار E2E:** تسجيل دخول من `/admin` اللايف عبر DecapBridge (Google) → تعديل سعر رحلة → Publish now → Commit `Update رحلة “dahab” … via DecapBridge` → Netlify build ✅ (ثم أُعيد السعر الأصلي عبر commit مباشر).
+- العميل لا يحتاج GitHub: يُدعى بالبريد من لوحة DecapBridge.
+
 ### التالي
 - استبدال المحتوى التجريبي (P6/P7/P11/P12): جدول صيف 2027 الحقيقي، صور/فيديوهات حقيقية، 3 آراء + 3 لقطات حقيقية بموافقات.
-- الإنتاج: تثبيت Git + مستودع GitHub + DecapBridge ثم `backend.repo` و`site_url`/`display_url`، وتعيين `SITE_URL` وقت البناء.
+- دعوة العميل بالبريد من DecapBridge (يحتاج بريده).
 - الشعار النهائي (P5) ومراجعة رابط فيسبوك الدائم (P2).
 

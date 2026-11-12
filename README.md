@@ -88,21 +88,36 @@ npm.cmd run preview
 
 ---
 
-## 4) قبل النشر (مطلوب)
+## 4) النشر (تم ✅)
 
-1. **`SITE_URL`** — عيّن الدومين النهائي قبل البناء:
-   ```powershell
-   $env:SITE_URL="https://example.com"; npm.cmd run build
-   ```
-   بدونه: لا sitemap، و`canonical`/`og:image` تستخدم `localhost`. (على Netlify/Cloudflare عيّنه كمتغير بيئة.)
-2. **`public/admin/config.yml`**:
-   - استبدل `repo: OWNER/REPO` بمستودع GitHub الحقيقي.
-   - استبدل `site_url` و`display_url` بالدومين.
-   - أضف إعدادات DecapBridge (`base_url`, `auth_endpoint: auth`) بعد إنشاء الموقع عليه.
-3. **Git + GitHub + DecapBridge** — غير مثبتة على الجهاز بعد؛ بدونها `/admin` يعمل محلياً فقط ولا ينشر.
-4. **المحتوى الحقيقي** — الجدول والأسعار والصور والفيديوهات الحالية تجريبية.
-5. **الموافقات** — موافقة مكتوبة من أصحاب الآراء واللقطات.
-6. **الشعار** — الشعار الحالي حرف «إ» مؤقت.
+| العنصر | القيمة |
+|---|---|
+| الموقع اللايف | <https://al-iman-travels.netlify.app> |
+| لوحة التحكم | <https://al-iman-travels.netlify.app/admin/> |
+| المستودع | <https://github.com/ksallam1011-afk/al-iman-travels> (Private) |
+| الاستضافة | Netlify — نشر تلقائي عند كل Push على `main` |
+| تسجيل الدخول للوحة | DecapBridge (بريد إلكتروني أو Google/Microsoft) |
+
+### كيف يدخل العميل؟
+
+1. صاحب الموقع يضيف بريد العميل من [لوحة DecapBridge](https://decapbridge.com/dashboard/sites) → الموقع → **Manage collaborators** → إدخال البريد → **Send invitation email**.
+2. العميل يفتح رابط الدعوة من بريده ويضع كلمة مرور (أو يدخل بحساب Google).
+3. بعدها يدخل مباشرة على `https://al-iman-travels.netlify.app/admin/` ويعدّل المحتوى.
+4. عند الضغط **Publish** يُعمل Commit على GitHub → Netlify يعيد البناء → الموقع يتحدّث خلال دقيقة–3 دقائق.
+
+> لا يحتاج العميل حساب GitHub. الإدارة كلها بالبريد من DecapBridge.
+
+### الدومين
+
+- Netlify يوفّر `URL` تلقائياً، و`astro.config.mjs` يستخدمه إن لم يوجد `SITE_URL`.
+- لربط دومين مخصص: Netlify → Domain settings، ثم عيّن `SITE_URL` في Environment variables لو أردت تثبيته يدوياً.
+
+### المحتوى قبل الإطلاق (مطلوب)
+
+1. **المحتوى الحقيقي** — الجدول والأسعار والصور والفيديوهات الحالية تجريبية.
+2. **الموافقات** — موافقة مكتوبة من أصحاب الآراء واللقطات.
+3. **الشعار** — الشعار الحالي حرف «إ» مؤقت.
+4. **حذف النماذج** — 3 رحلات و3 آراء و3 لقطات `demo-*` مكتوب عليها «نموذج تجريبي».
 
 ---
 
