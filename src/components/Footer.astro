@@ -1,0 +1,42 @@
+---
+import { site } from "../lib/content";
+import { waLink } from "../lib/links";
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="mt-auto border-t border-brand-100 bg-brand-50/60">
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2">
+    <div>
+      <p class="text-lg font-extrabold text-brand-900">{site.brand.name}</p>
+      <p class="mt-2 max-w-sm text-sm leading-7 text-ink-muted">{site.brand.tagline}</p>
+    </div>
+
+    <div class="sm:justify-self-end">
+      <p class="text-sm font-bold text-brand-900">تواصل معنا</p>
+      <ul class="mt-3 space-y-2 text-sm font-semibold">
+        <li>
+          <a class="text-ink-muted hover:text-brand-700" href={waLink()} target="_blank" rel="noopener">
+            واتساب: {site.contact.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a
+            class="text-ink-muted hover:text-brand-700"
+            href={site.contact.facebookUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            صفحتنا على فيسبوك
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-brand-100">
+    <div class="container-page py-5 text-xs text-ink-muted">
+      © {year} {site.brand.name}. جميع الحقوق محفوظة.
+    </div>
+  </div>
+</footer>

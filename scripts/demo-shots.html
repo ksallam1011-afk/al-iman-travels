@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Demo shots</title>
+    <style>
+      @font-face {
+        font-family: "Cairo";
+        src: url("../node_modules/@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2")
+          format("woff2");
+        font-weight: 200 1000;
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        gap: 24px;
+        padding: 24px;
+        background: #cbd5e1;
+        font-family: "Cairo", "Segoe UI", sans-serif;
+      }
+      .phone {
+        position: relative;
+        flex: 0 0 auto;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        background: #efeae2;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 20px 50px -20px rgba(2, 6, 23, 0.5);
+      }
+      .top {
+        background: #008069;
+        color: #fff;
+        padding: 14px 16px 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #0f172a;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .who {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .status {
+        font-size: 12px;
+        opacity: 0.85;
+      }
+      .chat {
+        flex: 1;
+        padding: 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-image: radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+      .day {
+        align-self: center;
+        background: #fff;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        box-shadow: 0 1px 2px rgba(2, 6, 23, 0.12);
+      }
+      .bubble {
+        max-width: 78%;
+        padding: 9px 12px 20px;
+        border-radius: 12px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #0f172a;
+        position: relative;
+        box-shadow: 0 1px 1px rgba(2, 6, 23, 0.12);
+      }
+      .in {
+        align-self: flex-start;
+        background: #fff;
+        border-top-right-radius: 4px;
+      }
+      .out {
+        align-self: flex-end;
+        background: #d9fdd3;
+        border-top-left-radius: 4px;
+      }
+      .time {
+        position: absolute;
+        bottom: 4px;
+        left: 10px;
+        font-size: 10px;
+        color: #64748b;
+      }
+      .watermark {
+        background: #0c4a6e;
+        color: #fff;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 800;
+        padding: 9px;
+        letter-spacing: 0.2px;
+      }
+      .watermark span {
+        opacity: 0.75;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone" id="shot1">
+      <div class="top">
+        <span class="avatar">م</span>
+        <span>
+          <span class="who">محمد سامي</span>
+          <br />
+          <span class="status">متصل الآن</span>
+        </span>
+      </div>
+      <div class="chat">
+        <span class="day">اليوم</span>
+        <div class="bubble in">
+          الحمد لله رجعنا بالسلامة 😍
+          <span class="time">٩:٤١ م</span>
+        </div>
+        <div class="bubble in">
+          الرحلة كانت أحلى من المتوقع، والفندق على البحر فعلاً زي ما قلتوا.
+          <span class="time">٩:٤٢ م</span>
+        </div>
+        <div class="bubble out">
+          الحمد لله يا فندم، نورتونا 🌊
+          <span class="time">٩:٤٣ م</span>
+        </div>
+        <div class="bubble in">
+          إن شاء الله الصيف الجاي معاكم تاني، وهرشحكم لكل أصحابي.
+          <span class="time">٩:٤٤ م</span>
+        </div>
+      </div>
+      <div class="watermark">نموذج تجريبي — ليس رأياً حقيقياً <span>· استبدله بلقطة حقيقية</span></div>
+    </div>
+
+    <div class="phone" id="shot2">
+      <div class="top">
+        <span class="avatar">س</span>
+        <span>
+          <span class="who">سارة عبد الله</span>
+          <br />
+          <span class="status">آخر ظهور ١١:٢٠ ص</span>
+        </span>
+      </div>
+      <div class="chat">
+        <span class="day">أمس</span>
+        <div class="bubble in">
+          عايزة أشكرك على تنظيم رحلة مطروح، الأطفال مبسوطين جداً.
+          <span class="time">١١:١٥ ص</span>
+        </div>
+        <div class="bubble in">
+          وكل التفاصيل كانت واضحة من الأول، مفيش أي مفاجآت في السعر.
+          <span class="time">١١:١٦ ص</span>
+        </div>
+        <div class="bubble out">
+          ربنا يخليهم لك ❤️ تشرفنا بيكم.
+          <span class="time">١١:١٨ ص</span>
+        </div>
+      </div>
+      <div class="watermark">نموذج تجريبي — ليس رأياً حقيقياً <span>· استبدله بلقطة حقيقية</span></div>
+    </div>
+
+    <div class="phone" id="shot3">
+      <div class="top">
+        <span class="avatar">ك</span>
+        <span>
+          <span class="who">كريم فؤاد</span>
+          <br />
+          <span class="status">متصل الآن</span>
+        </span>
+      </div>
+      <div class="chat">
+        <span class="day">اليوم</span>
+        <div class="bubble in">
+          رحلة دهب كانت تجربة مختلفة تماماً 🐠
+          <span class="time">٢:٠٥ م</span>
+        </div>
+        <div class="bubble in">
+          الغطس كان منظم وآمن، والكامب نظيف والاستقبال محترم.
+          <span class="time">٢:٠٦ م</span>
+        </div>
+        <div class="bubble out">
+          سعدنا بيك يا هندسة، مستنيينك في رحلة الغردقة.
+          <span class="time">٢:٠٧ م</span>
+        </div>
+        <div class="bubble in">
+          أكيد، احجزلي من دلوقتي 😄
+          <span class="time">٢:٠٨ م</span>
+        </div>
+      </div>
+      <div class="watermark">نموذج تجريبي — ليس رأياً حقيقياً <span>· استبدله بلقطة حقيقية</span></div>
+    </div>
+  </body>
+  <script>
+    // ?shot=1|2|3 يعرض لقطة واحدة فقط بحجمها الكامل (لاستخراج الصور).
+    const only = Number(new URLSearchParams(location.search).get("shot") || 0);
+    if (only) {
+      document.body.style.padding = "0";
+      document.body.style.gap = "0";
+      document.body.style.background = "#efeae2";
+      ["shot1", "shot2", "shot3"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.style.display = i === only - 1 ? "flex" : "none";
+        el.style.borderRadius = "0";
+        el.style.boxShadow = "none";
+      });
+    }
+  </script>
+</html>

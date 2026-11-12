@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import { home, site } from "../lib/content";
+import { waLink } from "../lib/links";
+import { resolveImage } from "../lib/media";
+
+const heroImage = resolveImage(home.hero.image);
+---
+
+<section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-brand-50/60 to-white">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="absolute -top-28 -start-24 size-80 rounded-full bg-brand-200/50 blur-3xl"></div>
+    <div class="absolute -bottom-32 -end-20 size-96 rounded-full bg-brand-100/80 blur-3xl"></div>
+  </div>
+
+  <div class="container-page relative py-16 sm:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-brand-700 ring-1 ring-brand-200"
+        >
+          <span class="size-2 rounded-full bg-brand-500"></span>
+          {site.seasonLabel}
+        </span>
+
+        <h1 class="mt-6 text-4xl font-extrabold leading-[1.25] text-brand-900 sm:text-6xl">
+          {home.hero.title}
+        </h1>
+
+        <p class="mt-5 max-w-xl text-lg leading-8 text-ink-muted">
+          {home.hero.subtitle}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a class="btn btn-whatsapp" href={waLink()} target="_blank" rel="noopener">
+            {home.hero.primaryCta}
+          </a>
+          <a class="btn btn-ghost" href="#trips">{home.hero.secondaryCta}</a>
+        </div>
+
+        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ink-muted">
+          {
+            home.hero.features.map((feature) => (
+              <li class="flex items-center gap-2">
+                <svg
+                  viewBox="0 0 20 20"
+                  class="size-5 shrink-0 text-brand-600"
+                  aria-hidden="true"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                {feature}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        heroImage && (
+          <div class="relative">
+            <Image
+              src={heroImage}
+              alt={site.brand.name}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              class="aspect-[4/3] w-full rounded-3xl object-cover shadow-card ring-1 ring-brand-100"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

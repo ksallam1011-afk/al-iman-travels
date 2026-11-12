@@ -1,0 +1,43 @@
+---
+import { site } from "../lib/content";
+import { waLink } from "../lib/links";
+
+const nav = [
+  { href: "#trips", label: "الرحلات" },
+  { href: "#testimonials", label: "آراء العملاء" },
+  { href: "#contact", label: "تواصل" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-brand-100/80 bg-white/85 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 font-extrabold text-brand-900">
+      <span class="grid size-9 place-items-center rounded-xl bg-brand-500 text-lg text-white">إ</span>
+      <span class="text-lg">{site.brand.name}</span>
+    </a>
+
+    <nav aria-label="التنقل الرئيسي" class="hidden md:block">
+      <ul class="flex items-center gap-7 text-sm font-bold text-ink-muted">
+        {
+          nav.map((item) => (
+            <li>
+              <a class="transition-colors hover:text-brand-700" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      class="btn btn-whatsapp btn-sm"
+      href={waLink()}
+      target="_blank"
+      rel="noopener"
+      aria-label="تواصل معنا على واتساب"
+    >
+      واتساب
+    </a>
+  </div>
+</header>

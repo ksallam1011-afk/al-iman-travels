@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG</title>
+    <style>
+      @font-face {
+        font-family: "Cairo";
+        src: url("../node_modules/@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2")
+          format("woff2");
+        font-weight: 200 1000;
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f0f9ff;
+        font-family: "Cairo", "Segoe UI", sans-serif;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 12% 8%, #bae6fd 0%, transparent 46%),
+          radial-gradient(circle at 92% 92%, #7dd3fc 0%, transparent 42%),
+          linear-gradient(150deg, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        align-self: flex-start;
+        background: #ffffff;
+        border: 2px solid #bae6fd;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 26px;
+        font-weight: 700;
+        color: #0369a1;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: #0ea5e9;
+      }
+      h1 {
+        margin-top: 34px;
+        font-size: 82px;
+        line-height: 1.18;
+        font-weight: 900;
+        color: #0c4a6e;
+        letter-spacing: -1px;
+      }
+      p {
+        margin-top: 18px;
+        font-size: 34px;
+        line-height: 1.5;
+        font-weight: 600;
+        color: #475569;
+        max-width: 900px;
+      }
+      .bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .mark {
+        width: 76px;
+        height: 76px;
+        border-radius: 22px;
+        background: #0ea5e9;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 44px;
+        font-weight: 800;
+        box-shadow: 0 18px 40px -18px rgba(2, 6, 23, 0.45);
+      }
+      .brand-name {
+        font-size: 38px;
+        font-weight: 800;
+        color: #0c4a6e;
+      }
+      .brand-tag {
+        font-size: 22px;
+        font-weight: 600;
+        color: #475569;
+      }
+      .prices {
+        display: flex;
+        gap: 14px;
+      }
+      .chip {
+        background: #ffffff;
+        border: 2px solid #e0f2fe;
+        border-radius: 18px;
+        padding: 12px 20px;
+        font-size: 24px;
+        font-weight: 800;
+        color: #0369a1;
+      }
+      .chip small {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div>
+        <span class="badge"><span class="dot"></span>صيف 2027</span>
+        <h1>رحلتك الصيفية<br />تبدأ من هنا</h1>
+        <p>جدول رحلات بأسعار واضحة ومواعيد مؤكدة — والحجز على واتساب في دقيقة.</p>
+      </div>
+
+      <div class="bottom">
+        <div class="brand">
+          <span class="mark">إ</span>
+          <span>
+            <span class="brand-name">الإيمان للرحلات</span>
+            <br />
+            <span class="brand-tag">010 2480 5115</span>
+          </span>
+        </div>
+        <div class="prices">
+          <span class="chip">شرم الشيخ<small>4 ليالٍ</small></span>
+          <span class="chip">دهب<small>5 ليالٍ</small></span>
+          <span class="chip">مطروح<small>3 ليالٍ</small></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

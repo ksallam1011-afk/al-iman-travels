@@ -1,0 +1,68 @@
+<dialog
+  id="media-dialog"
+  class="m-auto w-[min(92vw,56rem)] overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-2xl backdrop:bg-ink/70"
+  aria-labelledby="media-dialog-title"
+>
+  <div class="flex items-center justify-between gap-4 border-b border-brand-100 px-4 py-3">
+    <p id="media-dialog-title" class="font-bold text-brand-900">مشاهدة</p>
+    <button
+      type="button"
+      data-media-close
+      class="rounded-full px-3 py-1.5 text-sm font-bold text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-800"
+    >
+      إغلاق
+    </button>
+  </div>
+  <div data-media-body class="aspect-video w-full bg-ink"></div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("media-dialog") as HTMLDialogElement | null;
+  const body = dialog?.querySelector<HTMLElement>("[data-media-body]") ?? null;
+
+  const clear = () => {
+    if (body) body.innerHTML = "";
+  };
+
+  document.addEventListener("click", (event) => {
+    const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-media-src]");
+    if (!trigger || !dialog || !body) return;
+
+    const source = trigger.dataset.mediaSrc;
+    if (!source) return;
+
+    clear();
+
+    if (trigger.dataset.mediaType === "image") {
+      const image = document.createElement("img");
+      image.src = source;
+      image.alt = trigger.dataset.mediaAlt ?? "";
+      image.className = "max-h-[80vh] w-auto max-w-full object-contain";
+      body.className = "grid max-h-[85vh] w-full place-items-center bg-white p-2";
+      body.append(image);
+    } else if (trigger.dataset.mediaType === "video") {
+      body.className = "aspect-video w-full bg-ink";
+      const video = document.createElement("video");
+      video.src = source;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.className = "h-full w-full";
+      body.append(video);
+    } else {
+      body.className = "aspect-video w-full bg-ink";
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${source}?autoplay=1&rel=0`;
+      iframe.title = "فيديو الرحلة";
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.className = "h-full w-full";
+      body.append(iframe);
+    }
+
+    dialog.showModal();
+  });
+
+  dialog?.addEventListener("close", clear);
+  dialog?.querySelector("[data-media-close]")?.addEventListener("click", () => dialog.close());
+</script>

@@ -1,0 +1,303 @@
+# TODO(P4): استبدل OWNER/REPO بمستودع GitHub الحقيقي.
+# بعد إنشاء الموقع على DecapBridge أضف:
+#   base_url: https://<your-decapbridge-domain>
+#   auth_endpoint: auth
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: main
+
+# يتيح التعديل محلياً عبر `npm run cms` بدون GitHub أو OAuth.
+# في الإنتاج يُتجاهل تلقائياً ويُستخدم backend أعلاه.
+local_backend: true
+
+locale: ar
+site_url: https://example.com
+display_url: https://example.com
+logo_url: /favicon.svg
+
+media_folder: "src/assets/uploads"
+public_folder: "/src/assets/uploads"
+
+collections:
+  - name: settings
+    label: "إعدادات الموقع"
+    delete: false
+    files:
+      - name: site
+        label: "البراند والتواصل"
+        file: "src/content/settings/site.json"
+        fields:
+          - name: brand
+            label: "البراند"
+            widget: object
+            fields:
+              - name: name
+                label: "اسم الشركة"
+                widget: string
+              - name: tagline
+                label: "الوعد التسويقي"
+                widget: string
+          - name: seasonLabel
+            label: "الموسم المعروض"
+            widget: string
+          - name: contact
+            label: "بيانات التواصل"
+            widget: object
+            fields:
+              - name: whatsappE164
+                label: "رقم واتساب بصيغة 20xxxxxxxxxx"
+                widget: string
+                pattern:
+                  - "^20[0-9]{10}$"
+                  - "الرقم يجب أن يبدأ بـ 20 ويتكون من 12 رقماً"
+              - name: whatsappMessage
+                label: "رسالة واتساب الافتراضية"
+                widget: text
+              - name: facebookUrl
+                label: "رابط فيسبوك"
+                widget: string
+              - name: phoneDisplay
+                label: "الرقم المعروض"
+                widget: string
+
+  - name: home
+    label: "نصوص الصفحة"
+    delete: false
+    files:
+      - name: home
+        label: "الصفحة الرئيسية"
+        file: "src/content/pages/home.json"
+        fields:
+          - name: hero
+            label: "القسم الأول (Hero)"
+            widget: object
+            fields:
+              - name: title
+                label: "العنوان الرئيسي"
+                widget: string
+              - name: subtitle
+                label: "الوصف"
+                widget: text
+              - name: primaryCta
+                label: "نص زر واتساب"
+                widget: string
+              - name: secondaryCta
+                label: "نص زر الرحلات"
+                widget: string
+              - name: image
+                label: "صورة القسم الأول (اختياري)"
+                widget: image
+                required: false
+              - name: features
+                label: "نقاط الثقة — سطر لكل نقطة"
+                widget: text
+          - name: trips
+            label: "قسم الرحلات"
+            widget: object
+            fields:
+              - name: eyebrow
+                label: "تمهيد صغير"
+                widget: string
+              - name: title
+                label: "العنوان"
+                widget: string
+              - name: subtitle
+                label: "الوصف"
+                widget: text
+              - name: empty
+                label: "نص عند عدم وجود رحلات"
+                widget: text
+          - name: testimonials
+            label: "قسم آراء العملاء"
+            widget: object
+            fields:
+              - name: eyebrow
+                label: "تمهيد صغير"
+                widget: string
+              - name: title
+                label: "العنوان"
+                widget: string
+              - name: subtitle
+                label: "الوصف"
+                widget: text
+              - name: empty
+                label: "نص عند عدم وجود آراء"
+                widget: text
+              - name: galleryTitle
+                label: "عنوان معرض اللقطات"
+                widget: string
+              - name: gallerySubtitle
+                label: "وصف معرض اللقطات"
+                widget: text
+              - name: galleryEmpty
+                label: "نص عند عدم وجود لقطات"
+                widget: text
+
+  - name: trips
+    label: "الرحلات"
+    label_singular: "رحلة"
+    folder: "src/content/trips"
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{title}} — {{startDate}}"
+    fields:
+      - name: title
+        label: "اسم الرحلة"
+        widget: string
+      - name: destination
+        label: "الوجهة"
+        widget: string
+      - name: startDate
+        label: "تاريخ السفر"
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - name: endDate
+        label: "تاريخ العودة"
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - name: nights
+        label: "عدد الليالي"
+        widget: number
+        value_type: int
+        min: 1
+      - name: priceEGP
+        label: "السعر للفرد (ج.م)"
+        widget: number
+        value_type: int
+        min: 1
+      - name: priceNote
+        label: "ملاحظة السعر"
+        widget: string
+        required: false
+      - name: includes
+        label: "المشمولات — سطر لكل بند"
+        widget: text
+      - name: seatsLeft
+        label: "أماكن متبقية (اختياري)"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - name: badge
+        label: "شارة على الصورة (اختياري)"
+        widget: string
+        required: false
+      - name: cover
+        label: "صورة الغلاف"
+        widget: image
+        required: false
+      - name: videoUrl
+        label: "فيديو الرحلة — لينك يوتيوب (اختياري)"
+        widget: string
+        required: false
+      - name: draft
+        label: "مسودة (لا تظهر في الموقع)"
+        widget: boolean
+        default: false
+
+  - name: testimonials
+    label: "آراء العملاء"
+    label_singular: "رأي"
+    folder: "src/content/testimonials"
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: name
+    slug: "{{slug}}"
+    summary: "{{name}} — {{date}}"
+    fields:
+      - name: name
+        label: "اسم العميل"
+        widget: string
+      - name: trip
+        label: "الرحلة"
+        widget: string
+        required: false
+      - name: quote
+        label: "نص الرأي"
+        widget: text
+      - name: rating
+        label: "التقييم (1–5)"
+        widget: number
+        value_type: int
+        min: 1
+        max: 5
+        default: 5
+      - name: date
+        label: "التاريخ"
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - name: photo
+        label: "صورة العميل (اختياري)"
+        widget: image
+        required: false
+      - name: videoUrl
+        label: "فيديو الرأي — لينك يوتيوب أو مسار MP4 (اختياري)"
+        widget: string
+        required: false
+      - name: consent
+        label: "موافقة العميل على النشر"
+        widget: boolean
+        default: false
+
+  - name: screenshots
+    label: "لقطات العملاء"
+    label_singular: "لقطة"
+    folder: "src/content/screenshots"
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: alt
+    slug: "{{slug}}"
+    summary: "{{caption}} — {{order}}"
+    fields:
+      - name: image
+        label: "صورة اللقطة (سكرين شوت)"
+        widget: image
+      - name: alt
+        label: "وصف الصورة (لقارئ الشاشة)"
+        widget: string
+        hint: "مثال: لقطة واتساب من العميل محمد سامي يشكر فيها على تنظيم رحلة شرم الشيخ"
+      - name: caption
+        label: "تعليق يظهر أسفل اللقطة (اختياري)"
+        widget: string
+        required: false
+      - name: frame
+        label: "إطار العرض (يوحّد الأبعاد)"
+        widget: select
+        options:
+          - { label: "طولي 9:16 — مناسب لسكرين شوت الموبايل", value: portrait }
+          - { label: "مربع 1:1", value: square }
+          - { label: "عرضي 4:3", value: landscape }
+          - { label: "حسب الصورة", value: auto }
+        default: portrait
+      - name: fit
+        label: "طريقة الملء"
+        widget: select
+        options:
+          - { label: "احتواء — الصورة كاملة بلا قص (الأفضل للسكرين شوت)", value: contain }
+          - { label: "ملء الإطار — قد يقص الحواف", value: cover }
+        default: contain
+      - name: order
+        label: "الترتيب (الأصغر يظهر أولاً)"
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+      - name: consent
+        label: "موافقة العميل على نشر اللقطة"
+        widget: boolean
+        default: false

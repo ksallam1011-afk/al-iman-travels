@@ -1,0 +1,22 @@
+# تبعيات
+node_modules/
+
+# مخرجات البناء
+dist/
+.astro/
+
+# بيئة وأسرار
+.env
+.env.*
+!.env.example
+
+# نظام التشغيل والمحرر
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# سجلات
+*.log
+npm-debug.log*

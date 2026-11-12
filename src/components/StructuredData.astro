@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import { site } from "../lib/content";
+
+const trips = (await getCollection("trips", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.startDate.getTime() - b.data.startDate.getTime(),
+);
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const phone = `+${site.contact.whatsappE164}`;
+
+const graph = [
+  {
+    "@type": "TravelAgency",
+    "@id": `${origin.origin}/#agency`,
+    name: site.brand.name,
+    description: site.brand.tagline,
+    url: origin.origin,
+    telephone: phone,
+    image: new URL("/og/cover.jpg", origin).href,
+    areaServed: { "@type": "Country", name: "مصر" },
+    sameAs: [site.contact.facebookUrl],
+    priceRange: "EGP",
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: "الإيمان للرحلات | رحلات صيف 2027",
+    inLanguage: "ar-EG",
+    about: { "@id": `${origin.origin}/#agency` },
+  },
+  ...trips.map((trip) => ({
+    "@type": "Offer",
+    name: trip.data.title,
+    price: trip.data.priceEGP,
+    priceCurrency: "EGP",
+    url: `${pageUrl}#trips`,
+    availability:
+      trip.data.seatsLeft === 0
+        ? "https://schema.org/SoldOut"
+        : "https://schema.org/InStock",
+    itemOffered: {
+      "@type": "TouristTrip",
+      name: trip.data.title,
+      description: `${trip.data.destination} — ${trip.data.nights} ليالٍ`,
+      touristType: "عائلات",
+    },
+    seller: { "@id": `${origin.origin}/#agency` },
+  })),
+];
+
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
+  /</g,
+  "\\u003c",
+);
+---
+
+<script type="application/ld+json" is:inline set:html={json} />
