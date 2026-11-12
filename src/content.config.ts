@@ -60,7 +60,10 @@ const screenshots = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/screenshots" }),
   schema: z.object({
     image: z.string().min(1),
-    alt: z.string().min(5),
+    alt: z
+      .string()
+      .min(5)
+      .catch("لقطة من محادثة عميل — الوصف ناقص، عدّله من لوحة التحكم"),
     caption: z.string().optional(),
     frame: z.enum(["portrait", "square", "landscape", "auto"]).default("portrait"),
     fit: z.enum(["contain", "cover"]).default("contain"),
