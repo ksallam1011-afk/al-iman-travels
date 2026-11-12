@@ -4,7 +4,7 @@ destination: دهب
 startDate: 2027-08-07
 endDate: 2027-08-12
 nights: 5
-priceEGP: 7500
+priceEGP: 7400
 priceNote: للفرد في غرفة مزدوجة
 includes: |
   طيران ذهاب وعودة
