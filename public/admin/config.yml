@@ -28,8 +28,8 @@ auth:
 local_backend: true
 
 locale: ar
-site_url: https://al-iman-travels.netlify.app
-display_url: https://al-iman-travels.netlify.app
+site_url: https://al-iman-travels.lozan.com
+display_url: https://al-iman-travels.lozan.com
 logo_url: /favicon.svg
 
 media_folder: "src/assets/uploads"
