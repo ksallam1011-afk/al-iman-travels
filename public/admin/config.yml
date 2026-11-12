@@ -291,7 +291,7 @@ collections:
     format: frontmatter
     identifier_field: alt
     slug: "{{slug}}"
-    summary: "{{caption}} — {{order}}"
+    summary: "{{alt}}"
     fields:
       - name: image
         label: "صورة اللقطة (سكرين شوت)"
@@ -330,7 +330,7 @@ collections:
         min: 1
         default: 99
       - name: consent
-        label: "موافقة العميل على نشر اللقطة"
+        label: "اعرض اللقطة في الموقع"
         widget: boolean
         default: true
-        hint: "مهم: لو ألغيت التحديد، اللقطة مش هتظهر في الموقع خالص."
+        hint: "سيبها مفعّلة عشان اللقطة تظهر في الموقع. لو شيلت العلامة، اللقطة مش هتظهر خالص."
