@@ -165,13 +165,15 @@ collections:
       - name: title
         label: "اسم الرحلة"
         widget: string
-        pattern: '.{3,}'
-        pattern_error_message: "اكتب 3 حروف على الأقل"
+        pattern:
+          - ".{3,}"
+          - "اكتب 3 حروف على الأقل"
       - name: destination
         label: "الوجهة"
         widget: string
-        pattern: '.{2,}'
-        pattern_error_message: "اكتب حرفين على الأقل"
+        pattern:
+          - ".{2,}"
+          - "اكتب حرفين على الأقل"
       - name: startDate
         label: "تاريخ السفر"
         widget: datetime
@@ -239,8 +241,9 @@ collections:
       - name: name
         label: "اسم العميل"
         widget: string
-        pattern: '.{2,}'
-        pattern_error_message: "اكتب حرفين على الأقل"
+        pattern:
+          - ".{2,}"
+          - "اكتب حرفين على الأقل"
       - name: trip
         label: "الرحلة"
         widget: string
@@ -248,8 +251,9 @@ collections:
       - name: quote
         label: "نص الرأي"
         widget: text
-        pattern: '.{10,}'
-        pattern_error_message: "نص الرأي لازم 10 حروف على الأقل"
+        pattern:
+          - ".{10,}"
+          - "نص الرأي لازم 10 حروف على الأقل"
       - name: rating
         label: "التقييم (1–5)"
         widget: number
@@ -296,8 +300,9 @@ collections:
         label: "وصف الصورة (لقارئ الشاشة)"
         widget: string
         hint: "مثال: لقطة واتساب من العميل محمد سامي يشكر فيها على تنظيم رحلة شرم الشيخ"
-        pattern: '.{5,}'
-        pattern_error_message: "الوصف لازم 5 حروف على الأقل — لو أقصر من كده البناء بيفشل والموقع مش بيتحدّث"
+        pattern:
+          - ".{5,}"
+          - "الوصف لازم 5 حروف على الأقل — لو أقصر من كده البناء بيفشل والموقع مش بيتحدّث"
       - name: caption
         label: "تعليق يظهر أسفل اللقطة (اختياري)"
         widget: string
