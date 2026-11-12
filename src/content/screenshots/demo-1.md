@@ -5,5 +5,5 @@ caption: نموذج تجريبي — استبدل اللقطة
 frame: auto
 fit: cover
 order: 1
-consent: true
+consent: false
 ---
