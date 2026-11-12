@@ -1,5 +1,5 @@
 ---
-image: /src/assets/uploads/demo-screenshot-1.jpg
+image: /src/assets/uploads/download.jpg
 alt: نموذج تجريبي للقطة 1 — استبدلها بسكرين شوت حقيقي من واتساب
 caption: نموذج تجريبي — استبدل اللقطة
 frame: portrait
