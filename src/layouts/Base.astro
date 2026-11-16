@@ -4,15 +4,17 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CtaBar from "../components/CtaBar.astro";
+import { site } from "../lib/content";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
+// العنوان والوصف يُبنيان من موسم الموقع (site.seasonLabel) — لا نكتب الموسم يدوياً هنا
 const {
-  title = "الإيمان للرحلات | رحلات صيف 2027",
-  description = "جدول رحلات صيف 2027 بأسعار واضحة ومواعيد مؤكدة. اختار رحلتك واحجز مباشرة عبر واتساب.",
+  title = `${site.brand.name} | رحلات ${site.seasonLabel}`,
+  description = `جدول رحلات ${site.seasonLabel} بأسعار واضحة ومواعيد مؤكدة. اختار رحلتك واحجز مباشرة عبر واتساب.`,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
@@ -41,7 +43,7 @@ const ogImage = Astro.site ? new URL("/og/cover.jpg", Astro.site).href : "/og/co
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="الإيمان للرحلات — رحلتك الصيفية تبدأ من هنا" />
+    <meta property="og:image:alt" content={`${site.brand.name} — رحلات ${site.seasonLabel}`} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
