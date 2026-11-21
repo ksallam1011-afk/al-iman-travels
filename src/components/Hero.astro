@@ -7,14 +7,14 @@ import { resolveImage } from "../lib/media";
 const heroImage = resolveImage(home.hero.image);
 ---
 
-<section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-brand-50/60 to-white">
+<section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-brand-50/60 to-white" data-reveal>
   <div aria-hidden="true" class="pointer-events-none absolute inset-0">
     <div class="absolute -top-28 -start-24 size-80 rounded-full bg-brand-200/50 blur-3xl"></div>
     <div class="absolute -bottom-32 -end-20 size-96 rounded-full bg-brand-100/80 blur-3xl"></div>
   </div>
 
-  <div class="container-page relative py-16 sm:py-24">
-    <div class="grid items-center gap-12 lg:grid-cols-2">
+  <div class="container-page relative py-12 sm:py-16 lg:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_0.94fr] lg:gap-14">
       <div>
         <span
           class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-brand-700 ring-1 ring-brand-200"
@@ -23,7 +23,7 @@ const heroImage = resolveImage(home.hero.image);
           {site.seasonLabel}
         </span>
 
-        <h1 class="mt-6 text-4xl font-extrabold leading-[1.25] text-brand-900 sm:text-6xl">
+        <h1 class="mt-6 max-w-xl text-4xl font-extrabold leading-[1.18] text-brand-900 sm:text-6xl">
           {home.hero.title}
         </h1>
 
@@ -63,16 +63,25 @@ const heroImage = resolveImage(home.hero.image);
 
       {
         heroImage && (
-          <div class="relative">
+          <div class="relative mx-auto w-full max-w-xl lg:me-0">
             <Image
               src={heroImage}
-              alt={site.brand.name}
+              alt="صورة من رحلة العمرة"
               widths={[480, 800, 1200]}
               sizes="(min-width: 1024px) 45vw, 100vw"
-              class="aspect-[4/3] w-full rounded-3xl object-cover shadow-card ring-1 ring-brand-100"
+              class="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-card ring-1 ring-brand-100"
               loading="eager"
               fetchpriority="high"
             />
+            <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-card backdrop-blur sm:inset-x-5 sm:bottom-5">
+              <div>
+                <p class="text-xs font-bold text-brand-700">من رحلاتنا</p>
+                <p class="mt-1 text-sm font-extrabold text-brand-900">الإيمان للرحلات</p>
+              </div>
+              <a class="shrink-0 text-sm font-bold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:text-brand-900" href="#trips">
+                شوف الرحلات
+              </a>
+            </div>
           </div>
         )
       }

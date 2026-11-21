@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { site } from "../lib/content";
+import { formatTripDuration } from "../lib/duration.js";
 
 const trips = (await getCollection("trips", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.startDate.getTime() - b.data.startDate.getTime(),
@@ -44,7 +45,7 @@ const graph = [
     itemOffered: {
       "@type": "TouristTrip",
       name: trip.data.title,
-      description: `${trip.data.destination} — ${trip.data.nights} ليالٍ`,
+      description: `${trip.data.destination} — ${formatTripDuration(trip.data.startDate, trip.data.endDate)}`,
       touristType: "عائلات",
     },
     seller: { "@id": `${origin.origin}/#agency` },

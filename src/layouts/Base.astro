@@ -64,4 +64,29 @@ const ogImage = Astro.site ? new URL("/og/cover.jpg", Astro.site).href : "/og/co
     <Footer />
     <CtaBar />
   </body>
+
+  <script>
+    // Reveal on scroll — يُضاف صنف is-visible عند دخول العنصر للـ viewport
+    // ويُزال عند خروجه، لذا يُعيد الانميشن عند النزول والصعود.
+    // يُعطَّل تلقائياً عند prefers-reduced-motion (CSS أصلاً يُظهرها).
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion) {
+      const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+      if (els.length > 0 && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const el = entry.target as HTMLElement;
+              if (entry.isIntersecting) el.classList.add("is-visible");
+              else el.classList.remove("is-visible");
+            }
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add("is-visible"));
+      }
+    }
+  </script>
 </html>
