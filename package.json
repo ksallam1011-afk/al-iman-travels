@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/sitemap": "3.7.6",
     "decap-server": "3.11.6",
     "typescript": "6.0.3"
   }
