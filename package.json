@@ -11,7 +11,8 @@
     "cms": "decap-server",
     "build": "astro build && node scripts/postbuild.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "security": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/security/audit.ps1"
   },
   "dependencies": {
     "@fontsource-variable/cairo": "5.3.0",

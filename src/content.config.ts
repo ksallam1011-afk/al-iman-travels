@@ -26,7 +26,6 @@ const trips = defineCollection({
     destination: z.string().min(2),
     startDate: z.coerce.date(),
     endDate: z.coerce.date(),
-    nights: z.number().int().positive(),
     priceEGP: z.number().int().positive(),
     priceNote: z.string().default("للفرد في غرفة مزدوجة"),
     includes: lines,

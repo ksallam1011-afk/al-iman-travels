@@ -186,11 +186,7 @@ collections:
         date_format: "YYYY-MM-DD"
         time_format: false
         picker_utc: true
-      - name: nights
-        label: "عدد الليالي"
-        widget: number
-        value_type: int
-        min: 1
+        hint: "مدة الرحلة تُحسب تلقائيًا من تاريخ السفر والعودة."
       - name: priceEGP
         label: "السعر للفرد (ج.م)"
         widget: number

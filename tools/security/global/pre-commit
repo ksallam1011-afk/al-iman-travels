@@ -1,0 +1,40 @@
+#!/bin/sh
+# Global pre-commit guard installed by sec-tools.
+# Blocks a commit when staged files contain something that looks like a secret.
+# Bypass once:  git commit --no-verify
+# Disable:      GITLEAKS_DISABLE=1 git commit ...
+
+if [ "$GITLEAKS_DISABLE" = "1" ]; then
+  exit 0
+fi
+
+GITLEAKS="$(command -v gitleaks 2>/dev/null)"
+if [ -z "$GITLEAKS" ]; then
+  for candidate in \
+    "$LOCALAPPDATA/sec-tools/bin/gitleaks.exe" \
+    "$USERPROFILE/AppData/Local/sec-tools/bin/gitleaks.exe" \
+    "$HOME/AppData/Local/sec-tools/bin/gitleaks.exe"
+  do
+    if [ -x "$candidate" ]; then
+      GITLEAKS="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$GITLEAKS" ]; then
+  echo "[sec-tools] gitleaks not found, skipping secret scan (run sec-fetch)"
+  exit 0
+fi
+
+"$GITLEAKS" git --staged --redact --no-banner --log-level error
+status=$?
+
+if [ "$status" -ne 0 ]; then
+  echo ""
+  echo "  [sec-tools] Commit blocked: a secret was found in the staged changes."
+  echo "  Remove it from the file, or bypass once with: git commit --no-verify"
+  echo ""
+fi
+
+exit "$status"

@@ -21,3 +21,15 @@ desktop.ini
 *.log
 npm-debug.log*
 deploy.zip
+
+# خطوط وأدوات التصميم (تُنزَّل بالأوامر: python tools/fetch_fonts.py)
+assets/fonts/**/static/
+tools/out/
+__pycache__/
+
+# أدوات الأمان (ملفات تنفيذية + تقارير لا تُرفع)
+tools/security/bin/
+tools/security/reports/
+tools/security/global/bin/
+tools/security/global/zap/
+.sec-reports/

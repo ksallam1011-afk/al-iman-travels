@@ -1,3 +1,19 @@
+# Al-Iman Travels — Arabic travel booking site
+
+**[Live demo](https://al-iman-travels.pages.dev)** · Astro 7 · Tailwind CSS 4 · Decap CMS · Cloudflare Pages
+
+A production landing page for an Egyptian travel agency: a season-priced trip table, trip detail pages, customer reviews, and a WhatsApp-screenshot gallery — **all editable by the owner from `/admin`, with no code and no backend**. Visitors get static HTML with zero JavaScript by default.
+
+**Highlights**
+
+- **CMS-owned content** — trips, testimonials and screenshots are Markdown files validated by Zod, so a typo in the admin panel can't break the build.
+- **Arabic first** — full RTL layout, `ar-EG` number formatting, readable Arabic typography, no horizontal scroll down to 320 px.
+- **Fast** — images optimized to AVIF/WebP with `srcset`, YouTube videos loaded as click-to-play facades, no framework runtime.
+- **Practical booking flow** — every trip button opens a prefilled `wa.me` message with the trip name and date.
+- **Static delivery** — built output deployed to Cloudflare Pages; `/admin` is a separate entry and never ships to visitors.
+
+---
+
 # الإيمان للرحلات — موقع الحجز
 
 صفحة هبوط عربية (RTL) ببراند أزرق سماوي، مبنية بـ **Astro** ومحتوى قابل للتعديل من **لوحة تحكم `/admin`** (Decap CMS) بدون أي Backend للزائر.
