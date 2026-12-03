@@ -1,0 +1,10 @@
+# إعداد Gitleaks للمشروع.
+# التوكن التالي ليس سرًا: إنه Site Token العام لـ Cloudflare Web Analytics،
+# يُطبع داخل HTML في كل صفحة (src/layouts/Base.astro) ولا يمنح أي صلاحيات.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Cloudflare Web Analytics public site token (embedded in every page)"
+regexTarget = "match"
+regexes = ['''865fa3ab710443a1bbc31f6e6e8747ee''']

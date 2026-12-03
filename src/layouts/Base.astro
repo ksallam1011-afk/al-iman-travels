@@ -63,6 +63,14 @@ const ogImage = Astro.site ? new URL("/og/cover.jpg", Astro.site).href : "/og/co
     </main>
     <Footer />
     <CtaBar />
+
+    <!-- Cloudflare Web Analytics — مجاني، بدون كوكيز، لا يتتبّع الأفراد -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "865fa3ab710443a1bbc31f6e6e8747ee"}'
+    ></script>
   </body>
 
   <script>
