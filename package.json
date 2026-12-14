@@ -15,7 +15,7 @@
     "security": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/security/audit.ps1"
   },
   "dependencies": {
-    "@fontsource-variable/cairo": "5.3.0",
+    "@fontsource-variable/cairo": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.11",
     "sharp": "0.35.5",
